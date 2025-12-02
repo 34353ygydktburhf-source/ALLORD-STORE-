@@ -1,0 +1,3208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>متجر اللورد - شحن ألعاب الموبايل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #3498DB;
+            --accent-color: #E74C3C;
+            --winter-blue: #4A90E2;
+            --snow-white: #ECF0F1;
+            --ice-blue: #AED6F1;
+            --dark-color: #1A252F;
+            --light-color: #F9FAFB;
+            --success-color: #27AE60;
+            --warning-color: #F39C12;
+            --danger-color: #E74C3C;
+            --text-color: #2C3E50;
+            --border-radius: 15px;
+            --shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --snowfall-speed: 15s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: var(--text-color);
+            line-height: 1.6;
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            touch-action: pan-y; /* Enable vertical scrolling only */
+        }
+
+        /* Snow Animation */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: snowfall var(--snowfall-speed) linear infinite;
+            box-shadow: 0 0 5px white;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(calc(100vh + 100px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Snow Scroll Indicator */
+        .snow-scroll-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .snow-scroll-indicator.hidden {
+            opacity: 0;
+            display: none;
+        }
+
+        .snowball {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.7),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.1);
+            animation: snowballBounce 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .snowball::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            width: 8px;
+            height: 8px;
+            background: rgba(173, 216, 230, 0.6);
+            border-radius: 50%;
+        }
+
+        .snowball::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 8px;
+            width: 5px;
+            height: 5px;
+            background: rgba(173, 216, 230, 0.4);
+            border-radius: 50%;
+        }
+
+        @keyframes snowballBounce {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+            }
+            50% { 
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        /* Scroll snow effect */
+        .scroll-snow-trail {
+            position: fixed;
+            width: 100%;
+            height: 10px;
+            top: 0;
+            left: 0;
+            z-index: 9998;
+            pointer-events: none;
+            background: linear-gradient(to bottom, 
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: opacity 0.3s ease;
+        }
+
+        .scrolling .scroll-snow-trail {
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--ice-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo:active {
+            transform: scale(0.95);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+            animation: crownGlow 2s infinite alternate;
+        }
+
+        @keyframes crownGlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #fff, var(--ice-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover, .nav-links a:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: var(--secondary-color);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(5px);
+        }
+
+        .user-points {
+            background: linear-gradient(45deg, var(--accent-color), var(--warning-color));
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--secondary-color), var(--winter-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .btn-whatsapp:hover, .btn-whatsapp:active {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(26, 37, 47, 0.9)), url('https://i.pinimg.com/1200x/96/c4/6e/96c46e4b491050236cad93d500d65179.jpg');
+            background-size: cover;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="%23ffffff" opacity="0.1" d="M0,0 L100,0 L100,100 Z"/></svg>');
+            background-size: cover;
+            animation: snowBackground 20s linear infinite;
+        }
+
+        @keyframes snowBackground {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100px; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Lord Character Section */
+        .lord-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--ice-blue);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .lord-section:active {
+            transform: scale(0.99);
+        }
+
+        .lord-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(173, 216, 230, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: snowPattern 20s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes snowPattern {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(20px); }
+        }
+
+        .lord-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+            animation: lordFloat 3s ease-in-out infinite;
+            -webkit-tap-highlight-color: rgba(52, 152, 219, 0.3);
+        }
+
+        @keyframes lordFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .lord-avatar:hover, .lord-avatar:active {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(52, 152, 219, 0.8);
+        }
+
+        .lord-avatar.active {
+            animation: crownSpin 1s ease;
+        }
+
+        @keyframes crownSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .lord-message {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lord-message h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .lord-message p {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .lord-tip {
+            background: linear-gradient(45deg, #E3F2FD, #BBDEFB);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            border-right: 4px solid var(--secondary-color);
+            animation: tipSlide 0.5s ease;
+        }
+
+        @keyframes tipSlide {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .lord-tip h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lord-tip p {
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .lord-signature {
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Games Section */
+        .games-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), transparent);
+            border-radius: 2px;
+        }
+
+        .section-title i {
+            color: var(--accent-color);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Game Card Styles with Snow Effects */
+        .game-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .game-card:active {
+            transform: scale(0.98);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255, 255, 255, 0.8) 50%, 
+                rgba(255, 255, 255, 0.349) 100%);
+            z-index: 3;
+            border-radius: 4px 4px 0 0;
+            animation: snowTopGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes snowTopGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 1; }
+        }
+
+        .game-card:hover, .game-card.touch-active {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--ice-blue);
+            box-shadow: 0 15px 30px rgba(250, 0, 0, 0.2);
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(45deg, var(--accent-color), #f37070);
+            color: rgb(255, 255, 255);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 4;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-image {
+            height: 160px;
+            background: var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+        }
+
+        .game-image i {
+            font-size: 3rem;
+            color: rgb(255, 255, 255);
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-content {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-title {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+
+        .game-description {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.1;
+
+        }
+
+        /* Game Packages with Scroll - FIXED */
+        .game-packages-container {
+            position: relative;
+            margin: 1.5rem 0;
+            width: 100%;
+            overflow: visible;
+        }
+
+        .game-packages-scroll-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .game-packages {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            cursor: grab;
+        }
+
+        .game-packages:active {
+            cursor: grabbing;
+        }
+
+        .game-packages::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+            background: transparent;
+        }
+
+        /* Package Scroll Indicator */
+        .package-scroll-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--ice-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            -webkit-tap-highlight-color: rgba(255,255,255,0.5);
+        }
+
+        .package-scroll-indicator:active {
+            transform: translateY(-50%) scale(0.9);
+        }
+
+        .package-scroll-left {
+            right: -15px;
+        }
+
+        .package-scroll-right {
+            left: -15px;
+        }
+
+        .package-scroll-indicator:hover, .package-scroll-indicator.touch-active {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .package-scroll-indicator i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--ice-blue));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .package-option {
+            flex: 0 0 auto;
+            min-width: 130px;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            -webkit-tap-highlight-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .package-option:active {
+            transform: scale(0.95);
+        }
+
+        .package-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .package-option:hover, .package-option.touch-active {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .package-option.selected {
+            border-color: var(--secondary-color);
+            background: linear-gradient(145deg, #E3F2FD, #BBDEFB);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+            animation: packageGlow 2s infinite alternate;
+        }
+
+        @keyframes packageGlow {
+            0% { box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3); }
+            100% { box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5); }
+        }
+
+        .package-amount {
+            font-weight: 800;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .package-amount::before {
+            content: '💎';
+            font-size: 1.2rem;
+            animation: gemSparkle 2s infinite;
+        }
+
+        @keyframes gemSparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .package-price {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1rem;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .package-price::before {
+            content: '💰 ';
+        }
+
+        .game-action {
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--success-color), #2ECC71);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            -webkit-tap-highlight-color: rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-buy:active {
+            transform: scale(0.95);
+        }
+
+        .btn-buy:hover, .btn-buy.touch-active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Order Form Modal */
+        .order-form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .order-form-container {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: calc(90vh - 80px);
+            overflow-y: hidden;
+            overflow-x: hidden;
+            position: relative;
+            animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            box-shadow: 
+                0 0 50px rgba(173, 216, 230, 0.3),
+                inset 0 0 50px rgba(255, 255, 255, 0.1);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-overflow-scrolling: touch;
+        }
+
+
+        @keyframes slideIn {
+            from { 
+                transform: translateY(100px) scale(0.9) rotateX(10deg); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0) scale(1) rotateX(0); 
+                opacity: 1; 
+            }
+        }
+
+        /* Form Scroll Indicator */
+        .form-scroll-indicator {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .form-scroll-arrow {
+            background: rgba(255, 255, 255, 0.9);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scrollArrowPulse 2s infinite;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .form-scroll-arrow:active {
+            transform: scale(0.9);
+        }
+
+        .form-scroll-arrow i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        @keyframes scrollArrowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Snow in form */
+        .form-snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+            animation: formSnowFall 3s linear infinite;
+        }
+
+        @keyframes formSnowFall {
+            0% { 
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { 
+                transform: translateY(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .order-form-header {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .order-form-title {
+            color: white;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .close-order-form {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: rgba(255,255,255,0.3);
+        }
+
+        .close-order-form:active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg) scale(0.9);
+        }
+
+        .order-form-content {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            position: relative;
+            z-index: 10;
+            min-height: 400px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .payment-method {
+            background: var(--snow-white);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            -webkit-tap-highlight-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .payment-method:active {
+            transform: scale(0.95);
+        }
+
+        .payment-method:hover, .payment-method.touch-active {
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .payment-method.selected {
+            border-color: var(--success-color);
+            background: linear-gradient(45deg, rgba(39, 174, 96, 0.1), rgba(46, 204, 113, 0.1));
+        }
+
+        .payment-method i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .payment-method span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .submit-order {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--success-color), #2ECC71);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: rgba(39, 174, 96, 0.3);
+        }
+
+        .submit-order:active {
+            transform: scale(0.95);
+        }
+
+        .submit-order:hover, .submit-order.touch-active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Special Service Section */
+        .special-service {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 2px solid var(--ice-blue);
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .special-service:active {
+            transform: scale(0.99);
+        }
+
+        .special-service::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: snowDrift 20s linear infinite;
+        }
+
+        @keyframes snowDrift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(20px, 20px) rotate(0.5deg); }
+        }
+
+        .special-service h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .special-service p {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        /* Notifications Section */
+        .notifications-section {
+            margin-bottom: 2rem;
+        }
+
+        .notifications-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--ice-blue);
+        }
+
+        .notification {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .notification:active {
+            transform: scale(0.98);
+        }
+
+        .notification:last-child {
+            border-bottom: none;
+        }
+
+        .notification:hover, .notification.touch-active {
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.1), transparent);
+            transform: translateX(-5px);
+        }
+
+        .notification.new::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-color);
+        }
+
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--winter-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-message {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 0.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 37, 47, 0.95);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+            border-top: 2px solid var(--ice-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--ice-blue), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.2rem;
+            color: var(--ice-blue);
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover, .footer-links a:active {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover, .social-link:active {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Contact */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: float 3s ease-in-out infinite;
+            -webkit-tap-highlight-color: rgba(37, 211, 102, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .whatsapp-float:active {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .lord-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .lord-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .package-scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            
+            .game-packages {
+                padding: 0.5rem 0;
+                gap: 0.8rem;
+            }
+            
+            .package-option {
+                min-width: 120px;
+                padding: 0.8rem;
+            }
+            
+            .order-form-container {
+                margin: 0;
+                max-height: 95vh;
+            }
+            
+            .form-scroll-indicator {
+                right: 10px;
+            }
+            #orderFormContent {
+                max-height: calc(95vh - 80px);
+            }
+        }
+
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .game-card {
+                margin-bottom: 1rem;
+            }
+            
+            .game-packages {
+                padding: 0.5rem 0;
+                gap: 0.6rem;
+            }
+            
+            .package-option {
+                min-width: 110px;
+                padding: 0.7rem;
+            }
+            
+            .package-amount {
+                font-size: 1rem;
+            }
+            
+            .package-price {
+                font-size: 0.9rem;
+                padding: 0.2rem 0.5rem;
+            }
+            
+            .order-form-container {
+                margin: 0 5px;
+                border-radius: 10px;
+            }
+            
+            .order-form-content {
+                padding: 1.5rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 15px;
+                left: 15px;
+            }
+            
+            .snow-scroll-indicator {
+                bottom: 80px;
+                left: 15px;
+                transform: scale(0.8);
+            }
+            
+            .form-scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            /* Touch device specific styles */
+            .game-card:hover {
+                transform: none;
+            }
+            
+            .package-option:hover {
+                transform: none;
+            }
+            
+            .btn:hover {
+                transform: none;
+            }
+            
+            .nav-links a:hover {
+                transform: none;
+            }
+            
+            .notification:hover {
+                transform: none;
+            }
+            
+            .social-link:hover {
+                transform: none;
+            }
+            
+            .whatsapp-float:hover {
+                transform: none;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: block !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--secondary-color);
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+/* هذا الكود يوضع في ملف CSS */
+.modal-open {
+  overflow: hidden;
+}
+
+
+/* 1. الخصائص الأساسية: تطبيق التأثير على كل عنصر يحمل الكلاس .btn */
+.btn {
+    /* يجب إزالة أي خلفية بيضاء سابقة للزر هنا إذا كانت موجودة */
+    position: relative; 
+    overflow: hidden; 
+    z-index: 1; 
+    transition: all 0.3s ease;
+    /* يمكنك تعيين لون الزر هنا أو تركه كما هو */
+    background-color: var(--primary-color, #2C3E50); 
+    color: var(--light-color, #F9FAFB);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    /* تأكد من أن أي خصائص أخرى لأزرار .btn تبقى كما هي */
+}
+
+/* 2. إنشاء كتل الثلج (على كل الأزرار) */
+.btn::after {
+    content: "";
+    position: absolute;
+    bottom: -10px; /* للبدء من أسفل الزر قليلاً */
+    left: 0;
+    width: 100%;
+    height: 15px; /* ارتفاع كتلة الثلج */
+    background: var(--snow-white, #ECF0F1); /* لون الثلج الأبيض */
+    z-index: 2; /* ليكون فوق الزر */
+    
+    /* تشكيل كتلة الثلج (شكل الهضاب) */
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    
+    /* إضافة ظل خفيف للثلج لإعطاء حجم وعمق (تأثير الكتلة) */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    
+    transition: all 0.3s ease;
+}
+
+/* 3. تأثير التفاعل (عند المرور بالماوس/اللمس) */
+.btn:hover::after {
+    /* عند التفاعل، ارفع كتلة الثلج قليلاً */
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* (يمكنك إزالة كود ::before إذا لم تعد بحاجة للكتلة الثلجية الصغيرة) */
+
+
+
+
+
+
+
+
+
+/* 1. تأثير الموجة على الاسم (Word Wave Effect) */
+@keyframes wordWave {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        color: var(--ice-blue);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.05);
+        color: var(--secondary-color); /* لون مميز في منتصف الموجة */
+        text-shadow: 0 5px 10px rgba(5, 0, 77, 0.733); /* ظل لتأثير البروز */
+    }
+}
+
+/* 2. انميشن الاهتزاز الخفيف للأيقونات (Gentle Shake) */
+@keyframes gentleShake {
+    0%, 100% {
+        transform: translateY();
+    }
+    25% {
+        transform: translateY(-5px) rotate(1deg);
+    }
+    75% {
+        transform: translateY(5px) rotate(-1deg);
+    }
+}
+/* تنسيق سطر حقوق النشر */
+.copyright-text {
+    color: var(--ice-blue); 
+    margin-bottom: 7px; 
+}
+
+/* 🌟 سطر المطور (بارز ومحور) 🌟 */
+.developer-signature-line {
+    text-align: center;
+    margin-top: 0,1px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(141, 139, 139, 0.1); 
+    color: var(--ice-blue); 
+    font-size: 1.1em; /* حجم خط أكبر للبروز */
+    font-weight: 500;
+}
+
+.developer-attribution-text {
+    margin-right: 5px;
+}
+
+/* 🌟 تطبيق تأثير الموجة على كل كلمة 🌟 */
+.developer-name-animated {
+    font-weight: 700;
+}
+
+.word-wave-effect {
+    display: inline-block;
+    margin: 0 2px;
+    animation: wordWave 2s infinite ease-in-out; /* تطبيق الحركة */
+    
+    /* تحديد التأخير لكل كلمة لعمل تأثير الموجة التسلسلي */
+    &:nth-child(1) { animation-delay: 0s; } /* Abdullah */
+    &:nth-child(2) { animation-delay: 0.2s; } /* Mustafa */
+    &:nth-child(3) { animation-delay: 0.4s; } /* Saber */
+}
+
+/* 🌟 تنسيق الأيقونات الدائرية بالأسفل 🌟 */
+.developer-social-icons-section {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* المسافة بين الأيقونات */
+}
+
+.dev-icon-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%; /* شكل دائري */
+    color: var(--light-color); 
+    font-size: 1.6em; 
+    transition: all 0.5s ease;
+    
+    /* تطبيق انميشن الاهتزاز الخفيف */
+    animation: gentleShake 3s infinite alternate ease-in-out;
+}
+
+/* ألوان الخلفية والظل */
+.whatsapp-circle {
+    background-color: #25D366; 
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+}
+
+.facebook-circle {
+    background-color: #1877F2;
+    box-shadow: 0 0 10px rgba(24, 119, 242, 0.4);
+}
+
+/* تأثير الهوفر: لإيقاف الاهتزاز والتركيز */
+.dev-icon-circle:hover {
+    transform: scale(1.1); /* تكبير عند التفاعل */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+    animation-play-state: paused; /* إيقاف الاهتزاز */
+}
+
+
+
+
+
+
+
+body {
+    /*
+      1. استخدم خاصية box-sizing: border-box; لتبسيط حسابات العرض.
+         هذا يضمن أن Padding و Border لا يزيدان من العرض الكلي للعنصر.
+    */
+    box-sizing: border-box;
+
+    /*
+      2. منع التمرير الأفقي فقط على الجسم الرئيسي لمنع المشاكل
+         الناتجة عن العناصر التي عرضها أكبر من 100%.
+    */
+    overflow-x: hidden;
+
+    /* 3. السماح بالتمرير العمودي بشكل طبيعي */
+    overflow-y: scroll;
+
+    /* 4. يضمن أن الصفحة تبدأ التمرير من الأعلى */
+    margin: 0;
+    padding: 0; 
+}
+
+
+
+/*
+  تطبيق هذا على كل العناصر لمنع أي زيادة في العرض
+*/
+*, *::before, *::after {
+    box-sizing: inherit; /* لضمان وراثة الخاصية من الـ body */
+}
+
+/*
+  تطبيق هذا على الصور والوسائط الأخرى
+*/
+img, video, iframe {
+    max-width: 100%; /* العرض الأقصى لا يزيد عن 100% من الحاوية *//*
+  تطبيق هذا على كل العناصر لمنع أي زيادة في العرض
+*/
+*, *::before, *::after {
+    box-sizing: inherit; /* لضمان وراثة الخاصية من الـ body */
+}
+
+/*
+  تطبيق هذا على الصور والوسائط الأخرى
+*/
+img, video, iframe {
+    max-width: 100%; /* العرض الأقصى لا يزيد عن 100% من الحاوية */
+    height: auto;    /* للحفاظ على نسبة العرض إلى الارتفاع */
+}
+
+/*
+  ملاحظة: إذا كان لديك جداول عريضة، ضعها داخل حاوية
+  وطبق عليها تمرير داخلي.
+*/
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* لتحسين التمرير على iOS */
+}
+    height: auto;    /* للحفاظ على نسبة العرض إلى الارتفاع */
+}
+
+/*
+  ملاحظة: إذا كان لديك جداول عريضة، ضعها داخل حاوية
+  وطبق عليها تمرير داخلي.
+*/
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* لتحسين التمرير على iOS */
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Snow Container -->
+    <div id="snow-container"></div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Snow Scroll Indicator -->
+    <div class="scroll-snow-trail"></div>
+    <div class="snow-scroll-indicator hidden" id="snowScrollIndicator">
+        <div class="snowball"></div>
+    </div>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+201063006506" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="logo">
+                    <i class="fas fa-crown"></i>
+                    <h1>متجر اللورد</h1>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-links" id="navLinks">
+                    <a href="#" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#games"><i class="fas fa-gamepad"></i> الألعاب</a>
+                    <a href="#services"><i class="fas fa-concierge-bell"></i> خدمات خاصة</a>
+                    <a href="#notifications"><i class="fas fa-bell"></i> الإشعارات</a>
+                    <a href="#contact"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+                </nav>
+                
+                <div class="user-actions">
+                    <div class="user-info">
+                        <span id="userName">الاعب</span>
+                        <div class="user-points" id="userPoints">
+                            <i class="fas fa-coins"></i>
+                            <span id="pointsValue">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="animate__animated animate__fadeInDown">أسرع شحن ألعاب في مصر 🇪🇬</h2>
+                <p class="animate__animated animate__fadeInUp">شحن فوري للعبة فري فاير، ببجي, موبايل ليجند وأكثر بأسعار منافسة</p>
+                <button class="btn btn-primary animate__animated animate__pulse animate__infinite" id="startAdventureBtn">
+                    <i class="fas fa-rocket"></i> اشحن الآن
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Lord Character Section -->
+        <section class="lord-section animate__animated animate__fadeIn">
+            <div class="lord-avatar" id="lordAvatar">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="lord-message">
+                <h3>اللورد: خبراء شحن الألعاب</h3>
+                <p id="lordMessage">مرحباً بطل! أنا اللورد، خبير شحن الألعاب. معي تضمن أسرع شحن وأفضل أسعار. اختر لعبتك واطلب الآن! 🚀</p>
+                <div class="lord-tip hidden" id="lordTip">
+                    <h4><i class="fas fa-lightbulb"></i> نصيحة اللورد</h4>
+                    <p id="tipContent">احرص على التأكد من رقم ID قبل الإرسال!</p>
+                </div>
+                <p class="lord-signature">
+                    <i class="fas fa-feather-alt"></i> اللورد
+                </p>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section class="games-section" id="games">
+            <h2 class="section-title"><i class="fas fa-gamepad"></i> الألعاب المتاحة</h2>
+            
+            <div class="games-grid">
+                <!-- Free Fire -->
+                <div class="game-card">
+                    <div class="game-badge">الأكثر طلباً</div>
+                    <div class="game-image" style="background: linear-gradient(135deg, #FF6B35, #F7931E);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">فري فاير</h3>
+                        <p class="game-description">شحن ألماس فوري بالايدي-شحن طلقه باذن الله🚀</p>
+                        
+                        <div class="game-packages-container">
+                            <div class="game-packages-scroll-wrapper">
+                                <div class="game-packages" id="freefire-packages">
+                                    <div class="package-option" data-amount="110💎" data-price="55">
+                                        <div class="package-amount">110💎</div>
+                                        <div class="package-price">55 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="231💎" data-price="110">
+                                        <div class="package-amount">231💎</div>
+                                        <div class="package-price">110 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="341💎" data-price="165">
+                                        <div class="package-amount">341💎</div>
+                                        <div class="package-price">165 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="583💎" data-price="270">
+                                        <div class="package-amount">583💎</div>
+                                        <div class="package-price">270 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="1045💎" data-price="500">
+                                        <div class="package-amount">1045💎</div>
+                                        <div class="package-price">500 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="2002💎" data-price="1000">
+                                        <div class="package-amount">2002💎</div>
+                                        <div class="package-price">1000 ج.م</div>
+                                    </div>
+                                </div>
+                                <div class="scroll-progress">
+                                    <div class="scroll-progress-bar" id="freefire-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-action">
+                            <button class="btn-buy buy-game-btn" data-game="فري فاير">
+                                <i class="fas fa-shopping-cart"></i> اطلب الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PUBG Mobile -->
+                <div class="game-card">
+                    <div class="game-badge">عرض خاص</div>
+                    <div class="game-image" style="background: linear-gradient(135deg, #4A90E2, #7B68EE);">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">ببجي موبايل</h3>
+                        <p class="game-description">شحن UC فوري بالايدي-أسعار مميزة للمصريين🪂</p>
+                        
+                        <div class="game-packages-container">
+                            <div class="game-packages-scroll-wrapper">
+                                <div class="game-packages" id="pubg-packages">
+                                    <div class="package-option" data-amount="30 UC" data-price="30">
+                                        <div class="package-amount">30 UC</div>
+                                        <div class="package-price">30 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="60 UC" data-price="55">
+                                        <div class="package-amount">60 UC</div>
+                                        <div class="package-price">55 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="325 UC" data-price="240">
+                                        <div class="package-amount">325 UC</div>
+                                        <div class="package-price">240 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="660 UC" data-price="465">
+                                        <div class="package-amount">660 UC</div>
+                                        <div class="package-price">465 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="1800 UC" data-price="1190">
+                                        <div class="package-amount">1800 UC</div>
+                                        <div class="package-price">1190 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="3850 UC" data-price="2200">
+                                        <div class="package-amount">3850 UC</div>
+                                        <div class="package-price">2200 ج.م</div>
+                                    </div>
+                                </div>
+                                <div class="scroll-progress">
+                                    <div class="scroll-progress-bar" id="pubg-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-action">
+                            <button class="btn-buy buy-game-btn" data-game="ببجي موبايل">
+                                <i class="fas fa-shopping-cart"></i> اطلب الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Legends -->
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #FF4081, #E040FB);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">موبايل ليجند</h3>
+                        <p class="game-description">شحن ماسات للعبة موبايل ليجند -شحن فوري🔮</p>
+                        
+                        <div class="game-packages-container">
+                            <div class="game-packages-scroll-wrapper">
+                                <div class="game-packages" id="ml-packages">
+                                    <div class="package-option" data-amount="50 ماسة" data-price="55">
+                                        <div class="package-amount">50 ماسة</div>
+                                        <div class="package-price">55 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="170 ماسة" data-price="180">
+                                        <div class="package-amount">170 ماسة</div>
+                                        <div class="package-price">180 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="360 ماسة" data-price="370">
+                                        <div class="package-amount">360 ماسة</div>
+                                        <div class="package-price">370 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="720 ماسة" data-price="740">
+                                        <div class="package-amount">720 ماسة</div>
+                                        <div class="package-price">740 ج.م</div>
+                                    </div>
+                                    <div class="package-option" data-amount="1200 ماسة" data-price="1200">
+                                        <div class="package-amount">1200 ماسة</div>
+                                        <div class="package-price">1200 ج.م</div>
+                                    </div>
+                                </div>
+                                <div class="scroll-progress">
+                                    <div class="scroll-progress-bar" id="ml-progress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-action">
+                            <button class="btn-buy buy-game-btn" data-game="موبايل ليجند">
+                                <i class="fas fa-shopping-cart"></i> اطلب الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Service Section -->
+        <section class="special-service" id="services">
+            <h3>خدمات خاصة أخرى</h3>
+            <p>خدمات شحن خاصة غير موجودة بالقائمة؟ تواصل معنا مباشرة عبر واتساب</p>
+            <p style="margin-bottom: 1rem; color: var(--accent-color); font-weight: 600;">
+                <i class="fas fa-bolt"></i> شحن دروبات فري فاير - شحن عضويات - باقات خاصة-طلب اخر
+            </p>
+            <a href="https://wa.me/+201063006506?text=مرحباً%20أريد%20خدمة%20شحن%20خاصة" class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+            </a>
+        </section>
+
+        <!-- Notifications Section -->
+        <section class="notifications-section" id="notifications">
+            <h2 class="section-title"><i class="fas fa-bell"></i> آخر التحديثات</h2>
+            <div class="notifications-container">
+                <div class="notification new">
+                    <div class="notification-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">
+                            <span>شحن فوري متاح الآن! ⚡</span>
+                            <span style="font-size: 0.8rem; color: var(--accent-color);">جديد</span>
+                        </div>
+                        <p class="notification-message">تم تفعيل نظام الشحن الفوري لجميع الألعاب - التسليم خلال دقائق</p>
+                        <div class="notification-time">قبل 5 دقائق</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">عروض حصرية لفري فاير! 🔥</div>
+                        <p class="notification-message">خصم 10% على جميع باقات فري فاير لهذا الأسبوع فقط</p>
+                        <div class="notification-time">قبل ساعتين</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">دعم فني 24/7 🛠️</div>
+                        <p class="notification-message">خدمة العملاء متاحة على مدار الساعة عبر واتساب للرد على استفساراتكم</p>
+                        <div class="notification-time">قبل يوم</div>
+                    </div>
+                </div>
+                
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">دفع آمن 💳</div>
+                        <p class="notification-message">نظام دفع آمن ومحمي - جميع طرق الدفع مصرية معتمدة</p>
+                        <div class="notification-time">قبل 3 أيام</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div class="order-form-overlay" id="orderFormOverlay">
+        <div class="order-form-container" id="orderFormContainer">
+            <!-- Form Scroll Indicator -->
+            <div class="form-scroll-indicator" id="formScrollIndicator">
+                <div class="form-scroll-arrow" id="scrollDownArrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            
+            <div class="order-form-header">
+                <h3 class="order-form-title" id="orderFormTitle">
+
+                    <i class="fas fa-shopping-cart"></i> طلب شحن لعبة
+                </h3>
+                <button class="close-order-form" id="closeOrderForm">&times;</button>
+            </div>
+            
+            <div class="order-form-content" id="orderFormContent">
+                <div id="orderForm">
+                    <div class="form-group">
+                        <label for="gameName"><i class="fas fa-gamepad"></i> اللعبة المختارة🎯</label>
+                        <input type="text" id="gameName" class="form-control" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="packageInfo"><i class="fas fa-box"></i> الباقة المختارة</label>
+                        <input type="text" id="packageInfo" class="form-control" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="playerName"><i class="fas fa-user"></i> الاسمك في اللعبة / لقب اللاعب</label>
+                        <input type="text" id="playerName" class="form-control" placeholder="أدخل اسمك في اللعبة" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="01XXXXXXXXX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gameId"><i class="fas fa-id-card"></i> ID الحساب / معرف اللاعب</label>
+                        <input type="text" id="gameId" class="form-control" placeholder="أدخل ID حسابك" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="extraInfo"><i class="fas fa-info-circle"></i> معلومات إضافية (اختياري)</label>
+                        <input type="text" id="extraInfo" class="form-control" placeholder="معلومات إضافية للشحن">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-wallet"></i> طريقة الدفع</label>
+                        <div class="payment-methods">
+                            <div class="payment-method" data-method="vodafone-cash">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>فودافون كاش</span>
+                            </div>
+                            <div class="payment-method" data-method="instapay">
+                                <i class="fas fa-university"></i>
+                                <span>إنستاباي</span>
+                            </div>
+                            <div class="payment-method" data-method="binance">
+                                <i class="fab fa-bitcoin"></i>
+                                <span>Binance</span>
+                            </div>
+                            <div class="payment-method" data-method="other">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>أخري..</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="paymentMethod" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-order" id="submitOrder">
+                        <i class="fas fa-paper-plane"></i> إرسال الطلب
+                    </button>
+                </div>
+                
+                <div id="orderSuccess" class="hidden" style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; background: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-check" style="color: white; font-size: 2rem;"></i>
+                    </div>
+                    <h3 style="color: var(--success-color); margin-bottom: 1rem;">تم استلام طلبك بنجاح! ✅</h3>
+                    <p style="margin-bottom: 1.5rem;">سيتم التواصل معك خلال دقائق على واتساب لتأكيد الطلب وتفاصيل الدفع</p>
+                    <p style="font-weight: 600; color: var(--secondary-color);">
+                        <i class="fas fa-clock"></i> وقت التسليم: 5-15 دقيقة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>متجر اللورد</h3>
+                    <p style="color: #bdc3c7; margin-bottom: 1rem;">أسرع شحن ألعاب في مصر - شحن فوري بأسعار منافسة</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/p/Lq6B2VLD9VrqaRqU/?mibextid=oFDknk" class="social-link" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/0_allord?utm_source=qr&igsh=bnAzc2NyNXpleG" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VabkLFV545urBd5heD2D" class="social-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#games"><i class="fas fa-gamepad"></i> الألعاب</a></li>
+                        <li><a href="#services"><i class="fas fa-concierge-bell"></i> خدمات خاصة</a></li>
+                        <li><a href="#notifications"><i class="fas fa-bell"></i> الإشعارات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/+201063006506" target="_blank"><i class="fab fa-whatsapp"></i> واتساب: 01063006506</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> الدعم الفني: 24/7</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> أوقات العمل: 24 ساعة</a></li>
+                        <li><a href="#"><i class="fas fa-shipping-fast"></i> وقت التسليم: 5-15 دقيقة</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+
+
+
+            
+
+
+
+<footer>
+    <div class="footer-content">
+        <p class="copyright-text">
+            &copy; <span id="currentYear"></span> AL LORD STORE. جميع الحقوق محفوظة.
+        </p>
+        
+        <div class="developer-signature-line">
+            <span class="developer-attribution-text">تطوير:</span>
+            
+            <span class="developer-name-animated">
+                <span class="word-wave-effect">Saber</span>
+                <span class="word-wave-effect">Mustafa</span>
+                <span class="word-wave-effect">Abdullah</span>
+            </span>
+        </div>
+        
+        <div class="developer-social-icons-section">
+            <a href="https://wa.me/+201063006506" target="_blank" class="dev-icon-circle whatsapp-circle" title="واتساب المطور">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/share/p/Lq6B2VLD9VrqaRqU/?mibextid=oFDknk" target="_blank" class="dev-icon-circle facebook-circle" title="فيسبوك المطور">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+    </footer>
+
+    <script>
+        // Snow Effect
+        function createSnow() {
+            const snowContainer = document.getElementById('snow-container');
+            const snowCount = window.innerWidth < 768 ? 50 : 100;
+            
+            for (let i = 0; i < snowCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Random position
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 5 + 10;
+                snowflake.style.animationDelay = `${delay}s`;
+                snowflake.style.animationDuration = `${duration}s`;
+                
+                // Random opacity
+                snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                snowContainer.appendChild(snowflake);
+            }
+            
+            // Create snow accumulation on elements
+            setInterval(() => {
+                const elements = document.querySelectorAll('.game-card, .lord-section, .special-service, .btn, .nav-links a');
+                elements.forEach(el => {
+                    if (Math.random() > 0.7 && !el.classList.contains('nav-links')) {
+                        const snowAcc = document.createElement('div');
+                        snowAcc.classList.add('snow-accumulation');
+                        
+                        const rect = el.getBoundingClientRect();
+                        const x = Math.random() * (rect.width - 20);
+                        const y = Math.random() * (el.classList.contains('btn') ? 5 : 10);
+                        
+                        snowAcc.style.width = `${Math.random() * 10 + 3}px`;
+                        snowAcc.style.height = snowAcc.style.width;
+                        snowAcc.style.left = `${x}px`;
+                        snowAcc.style.top = `${y}px`;
+                        
+                        el.style.position = 'relative';
+                        el.appendChild(snowAcc);
+                        
+                        // Remove after some time
+                        setTimeout(() => {
+                            if (snowAcc.parentNode) {
+                                snowAcc.style.opacity = '0';
+                                setTimeout(() => snowAcc.remove(), 1000);
+                            }
+                        }, 5000);
+                    }
+                });
+            }, 2000);
+        }
+        
+        // Game Data
+        const gameStoreSystem = {
+            currentGame: null,
+            currentPackage: null,
+            lordTips: [
+                "احرص على التأكد من رقم ID قبل الإرسال!",
+                "للشحن السريع، تأكد من توفر رصيد الدفع مسبقاً",
+                "يمكنك تتبع طلبك عبر واتساب في أي وقت",
+                "الشحن الفوري متاح 24/7 لجميع الألعاب",
+                "لأي استفسار، لا تتردد في التواصل على واتساب",
+                "الدفع عبر فودافون كاش يوفر شحن أسرع",
+                "تأكد من إدخال رقم الهاتف الصحيح للتواصل",
+                "لشحن دروبات فري فاير، راسلنا على واتساب",
+                "عضويات فري فاير توفر جواهر أكثر بسعر أقل",
+                "شحن UC لببجي يتم خلال 5 دقائق كحد أقصى"
+            ],
+            
+            showLordTip: function() {
+                const tipIndex = Math.floor(Math.random() * this.lordTips.length);
+                const tipElement = document.getElementById('lordTip');
+                const tipContent = document.getElementById('tipContent');
+                
+                tipContent.textContent = this.lordTips[tipIndex];
+                tipElement.classList.remove('hidden');
+                tipElement.classList.add('fade-in');
+                
+                setTimeout(() => {
+                    tipElement.classList.add('hidden');
+                }, 5000);
+            },
+            
+            showOrderForm: function(game, pkg) {
+                this.currentGame = game;
+                this.currentPackage = pkg;
+                
+                document.getElementById('gameName').value = game;
+                document.getElementById('packageInfo').value = `${pkg.amount} - ${pkg.price} ج.م`;
+                
+                // Clear form
+                document.getElementById('playerName').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('gameId').value = '';
+                document.getElementById('extraInfo').value = '';
+                document.getElementById('paymentMethod').value = '';
+                
+                // Reset payment methods
+                document.querySelectorAll('.payment-method').forEach(method => {
+                    method.classList.remove('selected');
+                });
+                
+                // Show form, hide success
+                document.getElementById('orderForm').classList.remove('hidden');
+                document.getElementById('orderSuccess').classList.add('hidden');
+                
+                // Show modal
+                document.getElementById('orderFormOverlay').style.display = 'flex';
+                
+                // Reset scroll position
+                document.getElementById('orderFormContent').scrollTop = 0;
+                
+                // Add form snow effect
+                this.addFormSnowEffect();
+                
+                // Show scroll indicator if needed
+                setTimeout(() => this.checkFormScroll(), 300);
+            },
+            
+            addFormSnowEffect: function() {
+                const formContainer = document.getElementById('orderFormContent');
+                
+                // Clear existing snowflakes
+                const existingSnow = formContainer.querySelectorAll('.form-snowflake');
+                existingSnow.forEach(snow => snow.remove());
+                
+                // Add new snowflakes
+                for (let i = 0; i < 15; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.classList.add('form-snowflake');
+                    
+                    const size = Math.random() * 4 + 2;
+                    snowflake.style.width = `${size}px`;
+                    snowflake.style.height = `${size}px`;
+                    snowflake.style.left = `${Math.random() * 100}%`;
+                    snowflake.style.animationDelay = `${Math.random() * 2}s`;
+                    snowflake.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                    
+                    formContainer.appendChild(snowflake);
+                }
+            },
+            
+            checkFormScroll: function() {
+                const formContent = document.getElementById('orderFormContent');
+                const scrollIndicator = document.getElementById('formScrollIndicator');
+                
+                if (formContent.scrollHeight > formContent.clientHeight + 100) {
+                    scrollIndicator.style.opacity = '1';
+                } else {
+                    scrollIndicator.style.opacity = '0';
+                }
+            },
+            
+            submitOrder: function(orderData) {
+                // Simulate order submission
+                document.getElementById('orderForm').classList.add('hidden');
+                document.getElementById('orderSuccess').classList.remove('hidden');
+                document.getElementById('orderSuccess').classList.add('fade-in');
+                
+                // Prepare WhatsApp message
+                const message = `طلب جديد من متجر اللورد:
+اللعبة: ${orderData.game}
+الباقة: ${orderData.package.amount}
+السعر: ${orderData.package.price} ج.م
+الاسم: ${orderData.playerName}
+الهاتف: ${orderData.phone}
+ID: ${orderData.gameId}
+طريقة الدفع: ${orderData.paymentMethod}
+${orderData.extraInfo ? 'معلومات إضافية: ' + orderData.extraInfo : ''}`;
+                
+                // Encode message for WhatsApp
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/+201063006506?text=${encodedMessage}`;
+                
+                // Open WhatsApp after 3 seconds
+                setTimeout(() => {
+                    window.open(whatsappURL, '_blank');
+                    
+                    // Close modal after 5 seconds
+                    setTimeout(() => {
+                        this.closeOrderForm();
+                    }, 5000);
+                }, 3000);
+                
+                // Add notification
+                this.addNotification('طلب جديد', `تم استلام طلب شحن ${orderData.game}`);
+            },
+            
+            addNotification: function(title, message) {
+                const notificationsContainer = document.querySelector('.notifications-container');
+                const notification = document.createElement('div');
+                notification.className = 'notification new';
+                notification.innerHTML = `
+                    <div class="notification-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">
+                            <span>${title}</span>
+                            <span style="font-size: 0.8rem; color: var(--accent-color);">جديد</span>
+                        </div>
+                        <p class="notification-message">${message}</p>
+                        <div class="notification-time">الآن</div>
+                    </div>
+                `;
+                
+                notificationsContainer.insertBefore(notification, notificationsContainer.firstChild);
+                
+                // Limit to 10 notifications
+                if (notificationsContainer.children.length > 10) {
+                    notificationsContainer.removeChild(notificationsContainer.lastChild);
+                }
+                
+                // Animate new notification
+                notification.classList.add('slide-up');
+            },
+            
+            closeOrderForm: function() {
+                document.getElementById('orderFormOverlay').style.display = 'none';
+            }
+        };
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('متجر اللورد جاهز للعمل!');
+            
+            // Create snow effect
+            createSnow();
+            
+            // Scroll tracking for snow effect
+            let scrollTimeout;
+            let lastScrollPosition = 0;
+            
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                const scrollIndicator = document.getElementById('snowScrollIndicator');
+                
+                // Show/hide scroll indicator
+                if (scrollPosition > 100) {
+                    scrollIndicator.classList.remove('hidden');
+                } else {
+                    scrollIndicator.classList.add('hidden');
+                }
+                
+                // Update snowball position based on scroll
+                const snowball = scrollIndicator.querySelector('.snowball');
+                if (snowball && scrollPosition > lastScrollPosition) {
+                    // Scrolling down
+                    snowball.style.transform = 'translateY(-5px) scale(0.95)';
+                } else if (snowball) {
+                    // Scrolling up
+                    snowball.style.transform = 'translateY(5px) scale(1.05)';
+                }
+                
+                lastScrollPosition = scrollPosition;
+                
+                // Add snow trail effect when scrolling
+                document.body.classList.add('scrolling');
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    document.body.classList.remove('scrolling');
+                }, 100);
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const navLinks = document.getElementById('navLinks');
+                navLinks.classList.toggle('active');
+                this.innerHTML = navLinks.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : 
+                    '<i class="fas fa-bars"></i>';
+            });
+            
+            // Lord avatar click for tips
+            document.getElementById('lordAvatar').addEventListener('click', function() {
+                this.classList.add('active');
+                gameStoreSystem.showLordTip();
+                
+                setTimeout(() => {
+                    this.classList.remove('active');
+                }, 1000);
+            });
+            
+            // Initialize package scrolling with progress bars
+            function initPackageScrolling() {
+                const packagesContainers = document.querySelectorAll('.game-packages');
+                
+                packagesContainers.forEach(container => {
+                    const gameId = container.id;
+                    const progressBar = document.getElementById(`${gameId}-progress`);
+                    
+                    if (progressBar) {
+                        // Update progress bar on scroll
+                        container.addEventListener('scroll', function() {
+                            const scrollLeft = this.scrollLeft;
+                            const scrollWidth = this.scrollWidth - this.clientWidth;
+                            const progress = scrollWidth > 0 ? (scrollLeft / scrollWidth) * 100 : 0;
+                            progressBar.style.width = `${progress}%`;
+                        });
+                        
+                        // Trigger initial update
+                        const scrollLeft = container.scrollLeft;
+                        const scrollWidth = container.scrollWidth - container.clientWidth;
+                        const progress = scrollWidth > 0 ? (scrollLeft / scrollWidth) * 100 : 0;
+                        progressBar.style.width = `${progress}%`;
+                        
+                        // Add touch scroll support
+                        let isDragging = false;
+                        let startX;
+                        let scrollLeftStart;
+                        
+                        container.addEventListener('touchstart', function(e) {
+                            isDragging = true;
+                            startX = e.touches[0].pageX;
+                            scrollLeftStart = this.scrollLeft;
+                            this.classList.add('grabbing');
+                        });
+                        
+                        container.addEventListener('touchmove', function(e) {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            const x = e.touches[0].pageX;
+                            const walk = (x - startX) * 2; // Multiply for faster scroll
+                            this.scrollLeft = scrollLeftStart - walk;
+                        });
+                        
+                        container.addEventListener('touchend', function() {
+                            isDragging = false;
+                            this.classList.remove('grabbing');
+                        });
+                    }
+                });
+            }
+            
+            // Package selection with touch support
+            document.querySelectorAll('.package-option').forEach(option => {
+                // Click/touch selection
+                option.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Remove selected class from all options in same card
+                    const card = this.closest('.game-card');
+                    card.querySelectorAll('.package-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Add snow effect
+                    const snow = document.createElement('div');
+                    snow.style.cssText = `
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, transparent 70%);
+                        top: 0;
+                        left: 0;
+                        border-radius: 12px;
+                        animation: fadeOut 0.5s ease;
+                        pointer-events: none;
+                    `;
+                    this.appendChild(snow);
+                    
+                    setTimeout(() => snow.remove(), 500);
+                });
+                
+                // Touch feedback
+                option.addEventListener('touchstart', function() {
+                    this.classList.add('touch-active');
+                });
+                
+                option.addEventListener('touchend', function() {
+                    this.classList.remove('touch-active');
+                });
+                
+                option.addEventListener('touchcancel', function() {
+                    this.classList.remove('touch-active');
+                });
+            });
+            
+            // Package scrolling for mobile - FIXED
+            document.querySelectorAll('.game-packages').forEach(packages => {
+                // Enable touch scrolling
+                packages.style.cursor = 'grab';
+                
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+                
+                packages.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    packages.classList.add('active');
+                    startX = e.pageX - packages.offsetLeft;
+                    scrollLeft = packages.scrollLeft;
+                });
+                
+                packages.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    packages.classList.remove('active');
+                });
+                
+                packages.addEventListener('mouseup', () => {
+                    isDown = false;
+                    packages.classList.remove('active');
+                });
+                
+                packages.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - packages.offsetLeft;
+                    const walk = (x - startX) * 2;
+                    packages.scrollLeft = scrollLeft - walk;
+                });
+                
+                // Touch events for mobile
+                packages.addEventListener('touchstart', (e) => {
+                    isDown = true;
+                    packages.classList.add('active');
+                    startX = e.touches[0].pageX - packages.offsetLeft;
+                    scrollLeft = packages.scrollLeft;
+                });
+                
+                packages.addEventListener('touchend', () => {
+                    isDown = false;
+                    packages.classList.remove('active');
+                });
+                
+                packages.addEventListener('touchmove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.touches[0].pageX - packages.offsetLeft;
+                    const walk = (x - startX) * 2;
+                    packages.scrollLeft = scrollLeft - walk;
+                });
+                
+                // Add snow effect when scrolling packages
+                packages.addEventListener('scroll', function() {
+                    const snowEffect = document.createElement('div');
+                    snowEffect.style.cssText = `
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, 
+                            transparent 0%, 
+                            rgba(255,255,255,0.1) 50%, 
+                            transparent 100%);
+                        pointer-events: none;
+                        animation: fadeOut 0.5s ease;
+                    `;
+                    this.appendChild(snowEffect);
+                    
+                    setTimeout(() => snowEffect.remove(), 500);
+                });
+            });
+            
+            // Buy game button with touch support
+            document.querySelectorAll('.buy-game-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const gameCard = this.closest('.game-card');
+                    const gameName = this.getAttribute('data-game');
+                    const selectedPackage = gameCard.querySelector('.package-option.selected');
+                    
+                    if (!selectedPackage) {
+                        // Show error animation
+                        gameCard.classList.add('shake');
+                        setTimeout(() => gameCard.classList.remove('shake'), 500);
+                        
+                        // Show lord tip
+                        gameStoreSystem.showLordTip();
+                        return;
+                    }
+                    
+                    const packageData = {
+                        amount: selectedPackage.getAttribute('data-amount'),
+                        price: selectedPackage.getAttribute('data-price')
+                    };
+                    
+                    gameStoreSystem.showOrderForm(gameName, packageData);
+                });
+                
+                // Touch feedback
+                btn.addEventListener('touchstart', function() {
+                    this.classList.add('touch-active');
+                });
+                
+                btn.addEventListener('touchend', function() {
+                    this.classList.remove('touch-active');
+                });
+                
+                btn.addEventListener('touchcancel', function() {
+                    this.classList.remove('touch-active');
+                });
+            });
+            
+            // Start adventure button with touch support
+            document.getElementById('startAdventureBtn').addEventListener('click', function() {
+                // Scroll to games section
+                document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
+                
+                // Show tip
+                setTimeout(() => {
+                    gameStoreSystem.showLordTip();
+                }, 500);
+            });
+            
+            // Logo click with touch support
+            document.getElementById('logo').addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Payment method selection with touch support
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remove selected class from all methods
+                    document.querySelectorAll('.payment-method').forEach(m => {
+                        m.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked method
+                    this.classList.add('selected');
+                    document.getElementById('paymentMethod').value = this.getAttribute('data-method');
+                    
+                    // Add animation
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+                
+                // Touch feedback
+                method.addEventListener('touchstart', function() {
+                    this.classList.add('touch-active');
+                });
+                
+                method.addEventListener('touchend', function() {
+                    this.classList.remove('touch-active');
+                });
+                
+                method.addEventListener('touchcancel', function() {
+                    this.classList.remove('touch-active');
+                });
+            });
+            
+            // Submit order with touch support
+            document.getElementById('submitOrder').addEventListener('click', function() {
+                // Get form data
+                const playerName = document.getElementById('playerName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const gameId = document.getElementById('gameId').value.trim();
+                const paymentMethod = document.getElementById('paymentMethod').value;
+                const extraInfo = document.getElementById('extraInfo').value.trim();
+                
+                // Validate
+                if (!playerName || !phone || !gameId || !paymentMethod) {
+                    // Show error animation
+                    this.classList.add('shake');
+                    setTimeout(() => this.classList.remove('shake'), 500);
+                    
+                    // Show lord tip
+                    gameStoreSystem.showLordTip();
+                    return;
+                }
+                
+                // Prepare order data
+                const orderData = {
+                    game: gameStoreSystem.currentGame,
+                    package: gameStoreSystem.currentPackage,
+                    playerName: playerName,
+                    phone: phone,
+                    gameId: gameId,
+                    paymentMethod: paymentMethod,
+                    extraInfo: extraInfo
+                };
+                
+                // Submit order
+                gameStoreSystem.submitOrder(orderData);
+                
+                // Add visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+            
+            // Form scroll down arrow
+            document.getElementById('scrollDownArrow').addEventListener('click', function() {
+                const formContent = document.getElementById('orderFormContent');
+                formContent.scrollTo({
+                    top: formContent.scrollHeight,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Form scroll tracking
+            document.getElementById('orderFormContent').addEventListener('scroll', function() {
+                gameStoreSystem.checkFormScroll();
+            });
+            
+            // Close order form
+            document.getElementById('closeOrderForm').addEventListener('click', function() {
+                gameStoreSystem.closeOrderForm();
+            });
+            
+            // Close order form when clicking outside
+            document.getElementById('orderFormOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    gameStoreSystem.closeOrderForm();
+                }
+            });
+            
+            // Add CSS for fadeOut animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+                
+                .snow-accumulation {
+                    position: absolute;
+                    background: rgba(255, 255, 255, 0.9);
+                    border-radius: 50%;
+                    opacity: 0.7;
+                    pointer-events: none;
+                    transition: all 3s ease;
+                }
+                
+                .grabbing {
+                    cursor: grabbing !important;
+                }
+                
+                .touch-active {
+                    transform: scale(0.95) !important;
+                    transition: transform 0.1s ease !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Initialize package scrolling
+            initPackageScrolling();
+            
+            // Initialize with a tip
+            setTimeout(() => {
+                gameStoreSystem.showLordTip();
+            }, 2000);
+            
+            // Add touch event listeners for all interactive elements
+            const interactiveElements = document.querySelectorAll(
+                '.btn, .nav-links a, .game-card, .notification, .social-link, .package-option, .payment-method, .lord-avatar, .special-service'
+            );
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('touchstart', function() {
+                    this.classList.add('touch-active');
+                });
+                
+                el.addEventListener('touchend', function() {
+                    this.classList.remove('touch-active');
+                });
+                
+                el.addEventListener('touchcancel', function() {
+                    this.classList.remove('touch-active');
+                });
+            });
+            
+            // Prevent zoom on mobile
+            document.addEventListener('touchmove', function(e) {
+                if (e.scale !== 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+            
+            // Add snow to header on scroll
+            let lastScrollTop = 0;
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const header = document.querySelector('header');
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    // Scrolling down and past hero section
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up
+                    header.style.transform = 'translateY(0)';
+                }
+                
+                lastScrollTop = scrollTop;
+                
+                // Add snow effect to sections when in view
+                const sections = document.querySelectorAll('section');
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        section.classList.add('fade-in');
+                    }
+                });
+            });
+            
+            // Add initial animation to elements
+            const animateElements = document.querySelectorAll('.game-card, .lord-section, .special-service');
+            animateElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+            
+            // Update points based on time
+            function updatePoints() {
+                const pointsElement = document.getElementById('pointsValue');
+                const hours = new Date().getHours();
+                let points = 0;
+                
+                if (hours >= 9 && hours < 18) {
+                    points = Math.floor(Math.random() * 50) + 50; // 50-100 during day
+                } else {
+                    points = Math.floor(Math.random() * 30) + 20; // 20-50 during night
+                }
+                
+                pointsElement.textContent = points;
+                
+                // Update every hour
+                setTimeout(updatePoints, 3600000);
+            }
+            
+            // Start points update
+            updatePoints();
+            
+            // Add periodic notifications
+            setInterval(() => {
+                const notifications = [
+                    { title: 'شحن فوري جاهز! ⚡', message: 'جميع طلبات الشحن جاهزة للتسليم الفوري' },
+                    { title: 'دعم فني متاح 🛠️', message: 'فريق الدعم متاح الآن على واتساب' },
+                    { title: 'عروض جديدة قريباً! 🎁', message: 'ترقبوا عروضنا الحصرية الجديدة' }
+                ];
+                
+                const randomNotif = notifications[Math.floor(Math.random() * notifications.length)];
+                gameStoreSystem.addNotification(randomNotif.title, randomNotif.message);
+            }, 300000); // Every 5 minutes
+            
+            // Add touch feedback for mobile - FIXED
+            document.addEventListener('touchstart', function(e) {
+                // Add touch feedback to buttons and links
+                if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || 
+                    e.target.closest('button') || e.target.closest('a') ||
+                    e.target.closest('.package-option') || e.target.closest('.payment-method') ||
+                    e.target.closest('.game-card') || e.target.closest('.notification')) {
+                    
+                    const element = e.target.closest('button') || 
+                                  e.target.closest('a') || 
+                                  e.target.closest('.package-option') ||
+                                  e.target.closest('.payment-method') ||
+                                  e.target.closest('.game-card') ||
+                                  e.target.closest('.notification');
+                    
+                    if (element) {
+                        element.classList.add('touch-active');
+                        
+                        // Remove the class after animation
+                        setTimeout(() => {
+                            element.classList.remove('touch-active');
+                        }, 200);
+                    }
+                }
+            }, { passive: true });
+            
+            // Handle touch end
+            document.addEventListener('touchend', function(e) {
+                const interactiveElements = document.querySelectorAll(
+                    '.btn, .nav-links a, .game-card, .notification, .social-link, .package-option, .payment-method'
+                );
+                
+                interactiveElements.forEach(el => {
+                    el.classList.remove('touch-active');
+                });
+            }, { passive: true });
+        });
+
+        // عند فتح النافذة المنبثقة
+document.body.classList.add('modal-open');
+
+// عند إغلاق النافذة المنبثقة
+document.body.classList.remove('modal-open');
+    </script>
+    
+</body>
+</html>
